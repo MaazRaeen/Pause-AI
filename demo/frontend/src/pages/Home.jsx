@@ -63,7 +63,7 @@ function App() {
     setError('');
 
     try {
-      const res = await axios.post('http://localhost:5001/ask', {
+      const res = await axios.post('http://localhost:5002/ask', {
         videoId,
         timestamp,
         question,

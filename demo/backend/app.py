@@ -8,7 +8,7 @@ import openai
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/*": {"origins": "*"}})
 
 openai.api_key = os.getenv("GROQ_API_KEY", "YOUR_GROQ_API_KEY")
 
@@ -57,4 +57,4 @@ def ask():
         return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
-    app.run(port=5001, debug=True)
+    app.run(host="0.0.0.0", port=5002, debug=True)
